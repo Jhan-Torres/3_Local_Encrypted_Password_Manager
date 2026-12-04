@@ -26,3 +26,49 @@ A secure, offline, command-line local password manager built in **Python 3** usi
 ├── .gitignore 				# Exclusion rules for database files & virtualenv
 └── README.md 				# Project documentation
 ```
+
+## ⚙️ Installation & Setup
+
+1. **Clone the repository:**
+```bash
+git clone Jhan-Torres/3_Local_Encrypted_Password_Manager
+cd 3_Local_Encrypted_Password_Manager
+```
+
+2. **Create and activate the virtual environment:**
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+3. **Install dependencies:**
+```bash
+pip install cryptography python-dotenv
+```
+
+## 💻 Usage
+
+**Run the main CLI script:**
+```bash
+python3 main.py
+```
+
+**Flow:**
+1. **First Time Run:** Prompts to set up a new Master Password and generates the initial master salt.
+
+2. **Subsequent Runs:** Requests the Master Password to unlock the vault and derive the asymmetric key in RAM.
+
+3. **Menu:** Allows listing, adding, decrypting, and deleting credentials.
+
+
+## 🎯 Security Perspective (Red Team vs. Blue Team)
+
+### 🔴 Red Team (Offensive Analysis)
+
+* **Offline Brute-Force Mitigation:** High PBKDF2 iteration count (600,000) significantly slows down offline dictionary and GPU cracking attempts against stolen `vault.db` files.
+* **Memory Scraping Risks:** Demonstrates the risk of residual RAM strings when process buffers are not actively cleared before garbage collection.
+
+### 🔵 Blue Team (Defensive &amp; Secure Coding)
+
+* **"Don't Roll Your Own Crypto":** Built exclusively on top of standard, audited primitives from Python's `cryptography` library (`hazmat.primitives.ciphers.aead`).
+* **Anti-Tampering Integrity Checks:** Any byte manipulation of the ciphertext or database blobs triggers an immediate `InvalidTag` exception, preventing ciphertext malleability attacks. EOF
