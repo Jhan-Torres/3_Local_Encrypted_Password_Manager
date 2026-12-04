@@ -2,7 +2,6 @@
 
 A secure, offline, command-line local password manager built in **Python 3** using standard, audited cryptographic primitives (**AES-256-GCM** and **PBKDF2-HMAC-SHA256**).
 
----
 ## 🚀 Key Features
 
 * **Authenticated Symmetric Encryption:** Credentials are encrypted using **AES-256-GCM**, providing both confidentiality and data integrity verification (detects tampering/bit-flipping attacks via Auth Tags).
@@ -10,8 +9,6 @@ A secure, offline, command-line local password manager built in **Python 3** usi
 * **Secure Storage Architecture:** Encrypted payloads, nonces (12 bytes), auth tags (16 bytes), and master salts are persisted locally in a **SQLite** database (`vault.db`).
 * **RAM Key Hygiene:** Implements explicit key zeroing (`b"\x00" * 32`) in memory upon vault lock/session exit to minimize processing window exposure.
 * **CLI Interface:** Interactive terminal interface built with `getpass` to prevent shoulder surfing and input logging during master password entry.
-
----
 
 ## 🛠️ Project Structure
 
