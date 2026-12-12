@@ -19,7 +19,7 @@ A secure, offline, command-line local password manager built in **Python 3** usi
 │ ├── __init__.py
 │ ├── crypto_engine.py 			# AES-256-GCM encryption & PBKDF2 key derivation
 │ ├── database.py 			# SQLite persistence layer for encrypted blobs
-│ └── vault_manager.py 			# Business logic orchestrator &a RAM key lifecycle
+│ └── vault_manager.py 			# Business logic orchestrator & RAM key lifecycle
 ├── .gitignore 				# Exclusion rules for database files & virtualenv
 └── README.md 				# Project documentation
 ```
